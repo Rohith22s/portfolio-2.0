@@ -1,0 +1,866 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rohith S — Portfolio</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #eaf0f8;
+      --card: #f1f5fb;
+      --accent: #ff7bff;
+      --accent-2: #7a6bff;
+      --shadow-dark: rgba(120, 136, 156, 0.25);
+      --shadow-light: rgba(255, 255, 255, 0.9);
+      --text: #172032;
+      --muted: #5f6b7a;
+      --radius: 14px;
+    }
+
+    /* Base */
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, var(--bg), #f7fafc);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      padding-bottom: 60px;
+    }
+
+    /* Neumorphic container style */
+    .neumo {
+      background: linear-gradient(180deg, var(--card), #f8fbff);
+      border-radius: var(--radius);
+      box-shadow: 10px 10px 24px var(--shadow-dark), -10px -10px 24px var(--shadow-light);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+
+    /* NAV */
+    .navbar-custom {
+      margin: 18px auto;
+      max-width: 1100px;
+      padding: 12px 18px;
+      border-radius: 14px;
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.2px;
+    }
+
+    .nav-link {
+      color: var(--text) !important;
+      font-weight: 500;
+      transition: color .18s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--accent) !important;
+    }
+
+    /* Hero / About */
+    .hero {
+      max-width: 1100px;
+      margin: 24px auto;
+      padding: 28px;
+      border-radius: 16px;
+    }
+
+    .hero-left h1 {
+      font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+      margin-bottom: 6px;
+    }
+
+    .role {
+      color: var(--accent-2);
+      font-weight: 700;
+      height: 36px;
+      line-height: 36px;
+      /* 🔑 important */
+      min-width: 260px;
+      /* 🔑 prevents width jump */
+      display: inline-block;
+      white-space: nowrap;
+      /* 🔑 prevents wrapping */
+      overflow: hidden;
+    }
+
+
+    .hero p {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+.profile-img {
+  width: 220px;
+  height: 300px;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 12px;
+  filter: drop-shadow(0 18px 35px rgba(0, 0, 0, 0.35));
+}
+
+
+
+    /* Skills / Tools */
+    .logo-bubble {
+      width: 86px;
+      height: 86px;
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 8px 8px 18px var(--shadow-dark), -8px -8px 18px var(--shadow-light);
+      transition: transform .18s ease;
+    }
+
+    .logo-bubble:hover {
+      transform: translateY(-8px);
+    }
+
+    /* Projects carousel & cards */
+    .projects-section {
+      max-width: 1100px;
+      margin: 30px auto 0;
+      padding: 22px;
+      border-radius: 16px;
+    }
+
+    .project-card {
+      border-radius: 12px;
+      padding: 12px;
+      background: linear-gradient(180deg, #ffffff, #f3f7ff);
+      box-shadow: 8px 8px 20px rgba(120, 136, 156, 0.08), -8px -8px 20px rgba(255, 255, 255, 0.8);
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease;
+      height: 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .project-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 12px 14px 32px rgba(120, 136, 156, 0.14), -12px -12px 28px rgba(255, 255, 255, 0.85);
+    }
+
+    .project-thumb {
+      width: 100%;
+      height: 120px;
+      border-radius: 10px;
+      background-size: cover;
+      background-position: center;
+      box-shadow: inset 3px 3px 8px rgba(0, 0, 0, 0.03), 6px 6px 18px rgba(120, 136, 156, 0.04);
+      margin-bottom: 10px;
+    }
+
+    /* Contact */
+    .contact-card {
+      max-width: 1100px;
+      margin: 34px auto;
+      padding: 20px;
+      border-radius: 14px;
+    }
+
+    /* Divider */
+    hr.divider {
+      height: 2px;
+      border: 0;
+      margin: 36px auto;
+      max-width: 800px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      color: var(--muted);
+      margin-top: 36px;
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: all .75s cubic-bezier(.2, .9, .3, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .hero {
+        padding: 18px;
+      }
+
+      .profile-img {
+    width: 180px;
+    height: 260px;          /* keep portrait */
+    object-fit: cover;
+    object-position: center top;
+  }
+    }
+
+    @media (max-width: 700px) {
+      .hero {
+        padding: 16px;
+      }
+
+.profile-img {
+    width: 160px;
+    height: 240px;          /* mobile portrait */
+    object-fit: cover;
+    object-position: center top;
+  }
+    }
+
+    /* Accent buttons */
+    .btn-accent {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: white;
+      border: 0;
+      border-radius: 12px;
+      box-shadow: 6px 8px 20px rgba(120, 136, 156, 0.12);
+    }
+
+    .btn-outline-accent {
+      background: transparent;
+      border: 1px solid rgba(255, 123, 255, 0.12);
+      color: var(--accent);
+      border-radius: 12px;
+    }
+
+    /* ===============================
+    Featured Cube Program Styles
+  ================================ */
+
+    .cube-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 500px;
+      background: linear-gradient(180deg, #eef3ff, #f9fbff);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    @keyframes cubeHue {
+      from {
+        filter: hue-rotate(0deg);
+      }
+
+      to {
+        filter: hue-rotate(360deg);
+      }
+    }
+
+    .container-cube {
+      position: relative;
+      margin-top: -250px;
+      transform: skewY(-20deg);
+      animation: cubeHue 6s linear infinite;
+    }
+
+    .container-cube .cube {
+      position: relative;
+      z-index: 2;
+    }
+
+    .container-cube .cube:nth-child(2) {
+      z-index: 1;
+      translate: -60px -60px;
+    }
+
+    .container-cube .cube:nth-child(3) {
+      z-index: 3;
+      translate: 60px 60px;
+    }
+
+    .container-cube .cube div {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      translate: calc(-70px * var(--x)) calc(-60px * var(--y));
+    }
+
+    .container-cube .cube div span {
+      width: 50px;
+      height: 50px;
+      background: #dcdcdc;
+      transition: 1.4s;
+      position: relative;
+    }
+
+    .container-cube .cube div span:hover {
+      background: var(--accent);
+      filter: drop-shadow(0 0 18px var(--accent));
+      transition: 0s;
+    }
+
+    .container-cube .cube div span::before {
+      content: "";
+      position: absolute;
+      left: -40px;
+      width: 40px;
+      height: 100%;
+      background: #fff;
+      transform: skewY(45deg);
+      transform-origin: right;
+      transition: 1.4s;
+    }
+
+    .container-cube .cube div span::after {
+      content: "";
+      position: absolute;
+      top: -40px;
+      left: 0;
+      width: 100%;
+      height: 40px;
+      background: #f2f2f2;
+      transform: skewX(45deg);
+      transform-origin: bottom;
+      transition: 1.4s;
+    }
+
+    .container-cube .cube div span:hover::before,
+    .container-cube .cube div span:hover::after {
+      background: var(--accent);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar navbar-expand-lg navbar-light navbar-custom neumo">
+    <div class="container-fluid px-3">
+      <a class="navbar-brand" href="#">Rohith S</a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navCollapse">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navCollapse">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#about">About Me</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#tools">Tools</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link btn-outline-accent ms-2" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO / ABOUT -->
+  <section id="about" class="hero neumo">
+    <div class="row align-items-center">
+      <div class="col-lg-7 hero-left reveal">
+        <h1>YO! I'm <span style="color:var(--accent)">Rohith S</span></h1>
+        <div class="role" id="role">Frontend Developer</div>
+        <p>I’m currently pursuing my degree at R P Sarathy Institute of Technology. I’m working towards becoming a Full
+          Stack Developer with a special interest in front-end design. I enjoy creating responsive and visually engaging
+          websites that are interactive and user-friendly.</p>
+        <div class="mt-3">
+          <a class="btn btn-accent me-2" href="#projects">View Projects</a>
+          <a class="btn btn-outline-accent" href="mailto:rohithsathish701@gmail.com">Email Me</a>
+        </div>
+      </div>
+
+      <div class="col-lg-5 text-center reveal">
+        <!-- Replace profile.png with your image -->
+        <img src="me1.png" alt="Profile" class="profile-img ">
+      </div>
+    </div>
+  </section>
+  <!-- FEATURED PROGRAM -->
+  <section id="featured-program" class="neumo reveal"
+    style="max-width:1100px; margin:28px auto; padding:22px; overflow:hidden;">
+
+    <div class="d-flex align-items-center justify-content-between mb-2">
+      <h3 style="color:var(--accent)">Featured Program</h3>
+      <small class="text-muted">CSS-only interactive animation</small>
+    </div>
+
+    <p class="text-muted mb-3" style="max-width:780px;">
+      A pure CSS 3D cube hover animation demonstrating advanced transforms,
+      pseudo-elements, and visual effects without using JavaScript.
+    </p>
+
+    <div class="cube-wrapper">
+      <div class="container-cube">
+        <div class="cube">
+          <div style="--x:-1; --y:0;">
+            <span style="--i:3;"></span>
+            <span style="--i:2;"></span>
+            <span style="--i:1;"></span>
+          </div>
+          <div style="--x:0; --y:0;">
+            <span style="--i:3;"></span>
+            <span style="--i:2;"></span>
+            <span style="--i:1;"></span>
+          </div>
+          <div style="--x:1; --y:0;">
+            <span style="--i:3;"></span>
+            <span style="--i:2;"></span>
+            <span style="--i:1;"></span>
+          </div>
+        </div>
+
+        <div class="cube">
+          <div style="--x:-1; --y:0;">
+            <span style="--i:3;"></span>
+            <span style="--i:2;"></span>
+            <span style="--i:1;"></span>
+          </div>
+          <div style="--x:0; --y:0;">
+            <span style="--i:3;"></span>
+            <span style="--i:2;"></span>
+            <span style="--i:1;"></span>
+          </div>
+          <div style="--x:1; --y:0;">
+            <span style="--i:3;"></span>
+            <span style="--i:2;"></span>
+            <span style="--i:1;"></span>
+          </div>
+        </div>
+
+        <div class="cube">
+          <div style="--x:-1; --y:0;">
+            <span style="--i:3;"></span>
+            <span style="--i:2;"></span>
+            <span style="--i:1;"></span>
+          </div>
+          <div style="--x:0; --y:0;">
+            <span style="--i:3;"></span>
+            <span style="--i:2;"></span>
+            <span style="--i:1;"></span>
+          </div>
+          <div style="--x:1; --y:0;">
+            <span style="--i:3;"></span>
+            <span style="--i:2;"></span>
+            <span style="--i:1;"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-3">
+      <span class="badge rounded-pill bg-light text-dark me-2">CSS3</span>
+      <span class="badge rounded-pill bg-light text-dark me-2">3D Transform</span>
+      <span class="badge rounded-pill bg-light text-dark">Hover Effects</span>
+    </div>
+  </section>
+
+
+  <!-- SKILLS -->
+  <section id="skills" class="neumo reveal" style="padding:22px; max-width:1100px; margin:28px auto;">
+    <div class="d-flex align-items-center justify-content-between">
+      <h3 class="mb-0" style="color:var(--accent)">Skills</h3>
+      <small class="text-muted">Frontend & UI skills</small>
+    </div>
+
+    <div class="row mt-4 g-3">
+      <div class="col-6 col-md-3 d-flex justify-content-center">
+        <div class="logo-bubble"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg"
+            alt="HTML" width="46"></div>
+      </div>
+      <div class="col-6 col-md-3 d-flex justify-content-center">
+        <div class="logo-bubble"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg"
+            alt="CSS" width="46"></div>
+      </div>
+      <div class="col-6 col-md-3 d-flex justify-content-center">
+        <div class="logo-bubble"><img
+            src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JS"
+            width="46"></div>
+      </div>
+      <div class="col-6 col-md-3 d-flex justify-content-center">
+        <div class="logo-bubble"><img
+            src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" width="46">
+        </div>
+      </div>
+      <div class="col-6 col-md-3 d-flex justify-content-center">
+        <div class="logo-bubble">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" alt="Bootstrap"
+            width="46">
+        </div>
+      </div>
+      <div class="col-6 col-md-3 d-flex justify-content-center">
+        <div class="logo-bubble">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java" width="46">
+        </div>
+      </div>
+
+
+    </div>
+  </section>
+
+  <!-- TOOLS -->
+  <section id="tools" class="neumo reveal" style="padding:22px; max-width:1100px; margin:28px auto;">
+    <div class="d-flex align-items-center justify-content-between">
+      <h3 class="mb-0" style="color:var(--accent)">Tools</h3>
+      <small class="text-muted">Design & code</small>
+    </div>
+
+    <div class="row mt-4 g-3">
+      <div class="col-6 col-md-3 d-flex justify-content-center">
+        <div class="logo-bubble"><img
+            src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="VSCode" width="46">
+        </div>
+      </div>
+      <div class="col-6 col-md-3 d-flex justify-content-center">
+        <div class="logo-bubble"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg"
+            alt="Figma" width="46"></div>
+      </div>
+      <div class="col-6 col-md-3 d-flex justify-content-center">
+        <div class="logo-bubble">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub"
+            width="46">
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROJECTS (carousel + modals) -->
+  <!-- PROJECTS -->
+<section id="projects" class="projects-section reveal neumo" style="padding:18px;">
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h3 style="color:var(--accent)">Projects</h3>
+    <small class="text-muted">Click a card to open project</small>
+  </div>
+
+  <div id="projectsCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3800">
+    <div class="carousel-inner">
+
+      <!-- Slide 1 -->
+      <div class="carousel-item active">
+        <div class="row g-3">
+
+          <div class="col-md-4">
+            <a href="calculater.html" style="text-decoration:none; color:inherit;">
+              <div class="project-card">
+                <div class="project-thumb" style="background-image:url('cal.png');"></div>
+                <h5>Simple Calculator</h5>
+                <p class="text-muted small">JS | HTML | CSS</p>
+              </div>
+            </a>
+          </div>
+
+          <div class="col-md-4">
+            <a href="guess.html" style="text-decoration:none; color:inherit;">
+              <div class="project-card">
+                <div class="project-thumb" style="background-image:url('guss.png');"></div>
+                <h5>Guess Number Game</h5>
+                <p class="text-muted small">JS | DOM | Logic</p>
+              </div>
+            </a>
+          </div>
+
+          <div class="col-md-4">
+            <a href="gallay.html" style="text-decoration:none; color:inherit;">
+              <div class="project-card">
+                <div class="project-thumb" style="background-image:url('gallay.png');"></div>
+                <h5>Gallery Webpage</h5>
+                <p class="text-muted small">HTML | CSS Grid</p>
+              </div>
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="carousel-item">
+        <div class="row g-3">
+
+          <div class="col-md-4">
+            <a href="emoji.html" style="text-decoration:none; color:inherit;">
+              <div class="project-card">
+                <div class="project-thumb" style="background-image:url('emoji.png');"></div>
+                <h5>Emoji Battle Game</h5>
+                <p class="text-muted small">JS | Fun</p>
+              </div>
+            </a>
+          </div>
+
+<div class="col-md-4">
+  <a href="https://rohith22s.github.io/porfolio/" target="_blank"
+     style="text-decoration:none; color:inherit;">
+    <div class="project-card">
+      <div class="project-thumb" style="background-image:url('port1.png');"></div>
+      <h5>Portfolio (Previous)</h5>
+      <p class="text-muted small">Design & Frontend</p>
+    </div>
+  </a>
+</div>
+
+
+          <div class="col-md-4">
+            <a href="map.html" style="text-decoration:none; color:inherit;">
+              <div class="project-card">
+                <div class="project-thumb" style="background-image:url('rootmap.png');"></div>
+                <h5>College Rootmap</h5>
+                <p class="text-muted small">Symposium</p>
+              </div>
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Slide 3 (TWO NEW PROJECTS ON SAME SLIDE) -->
+      <div class="carousel-item">
+        <div class="row g-3">
+
+          <!-- NITHA Website -->
+          <div class="col-md-4">
+            <a href="https://vishnuat18.github.io/nitha/" target="_blank"
+               style="text-decoration:none; color:inherit;">
+              <div class="project-card">
+                <div class="project-thumb" style="background-image:url('nitha.png');"></div>
+                <h5>NITHA Website</h5>
+                <p class="text-muted small">Live Website</p>
+              </div>
+            </a>
+          </div>
+
+          <!-- Another Project -->
+          <div class="col-md-4">
+            <a href="https://rpsitsymposium.netlify.app/" style="text-decoration:none; color:inherit;">
+              <div class="project-card">
+                <div class="project-thumb" style="background-image:url('sympo.png');"></div>
+                <h5>College Symposium</h5>
+                <p class="text-muted small"> Event Interface</p>
+              </div>
+            </a>
+          </div>
+
+          <!-- Empty column for balance -->
+          <div class="col-md-4"></div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Controls -->
+    <button class="carousel-control-prev" type="button"
+      data-bs-target="#projectsCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+
+    <button class="carousel-control-next" type="button"
+      data-bs-target="#projectsCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+
+  </div>
+</section>
+
+
+
+  <hr class="divider">
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact-card neumo reveal" style="padding:20px; max-width:1100px; margin:26px auto;">
+    <h3 style="color:var(--accent)">Contact Details</h3>
+    <div class="row mt-3">
+      <div class="col-md-6">
+        <p>📧 Email: <a href="mailto:rohithsathish701@gmail.com"
+            style="color:var(--accent)">rohithsathish701@gmail.com</a></p>
+        <p>🔗 LinkedIn: <a href="https://linkedin.com/in/rohith-s-7a1208345" target="_blank"
+            style="color:var(--accent)">linkedin.com/in/rohith-s-7a1208345</a></p>
+        <p>💻 GitHub: <a href="https://github.com/Rohith22s" target="_blank"
+            style="color:var(--accent)">github.com/Rohith22s</a></p>
+      </div>
+      <div class="col-md-6">
+        <p>📱 Mobile: <a href="tel:+917530019229" style="color:var(--accent)">+91 75300 19229</a></p>
+        <p class="mt-3">Available for internships & freelance work. Open to front-end and full-stack opportunities.</p>
+        <div class="mt-3">
+          <a class="btn btn-accent" href="mailto:rohithsathish701@gmail.com">Get in touch</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="mt-4">
+    <small>&copy; <span id="year"></span> Rohith S — Built with Bootstrap & love 💜</small>
+  </footer>
+
+  <!-- Project Modals (6 examples) -->
+  <!-- Modal 1 -->
+  <div class="modal fade" id="projectModal1" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content neumo p-3">
+        <div class="modal-header border-0">
+          <h5 class="modal-title">Simple Calculator</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="text-muted">A simple calculator built with vanilla JavaScript. Replace this description with real
+            details, screenshots, or a GitHub link.</p>
+          <a href="calculater.html" class="btn btn-outline-accent">Open project</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2 -->
+  <div class="modal fade" id="projectModal2" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content neumo p-3">
+        <div class="modal-header border-0">
+          <h5 class="modal-title">Guess Number Game</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="text-muted">Guessing game with score tracking and interactive UI. Add your demo link or code here.
+          </p>
+          <a href="guess.html" class="btn btn-outline-accent">Open project</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3 -->
+  <div class="modal fade" id="projectModal3" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content neumo p-3">
+        <div class="modal-header border-0">
+          <h5 class="modal-title">Gallery Webpage</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="text-muted">Responsive gallery with lightbox and filters.</p>
+          <a href="gallay.html" class="btn btn-outline-accent">Open project</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4 -->
+  <div class="modal fade" id="projectModal4" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content neumo p-3">
+        <div class="modal-header border-0">
+          <h5 class="modal-title">Emoji Battle Game</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="text-muted">Small fun game built with DOM interactions.</p>
+          <a href="emoji.html" class="btn btn-outline-accent">Open project</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 5 -->
+  <div class="modal fade" id="projectModal5" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content neumo p-3">
+        <div class="modal-header border-0">
+          <h5 class="modal-title">Todo App</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="text-muted">Persistent todo list using localStorage.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 6 -->
+  <div class="modal fade" id="projectModal6" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content neumo p-3">
+        <div class="modal-header border-0">
+          <h5 class="modal-title">Portfolio (This)</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="text-muted">The responsive portfolio page with neumorphic visuals and Bootstrap.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Typing effect for role
+    const roles = ["Frontend Developer", "UI Designer", "Full Stack Learner"];
+    let roleIndex = 0, charIndex = 0, isDeleting = false;
+    const roleEl = document.getElementById('role');
+    const typingSpeed = 90, erasingSpeed = 60, pause = 1400;
+
+    function typeRole() {
+      const current = roles[roleIndex];
+      if (!isDeleting) {
+        roleEl.textContent = current.substring(0, charIndex + 1);
+        charIndex++;
+        if (charIndex === current.length) {
+          isDeleting = true;
+          setTimeout(typeRole, pause);
+          return;
+        }
+      } else {
+        roleEl.textContent = current.substring(0, charIndex - 1);
+        charIndex--;
+        if (charIndex === 0) {
+          isDeleting = false;
+          roleIndex = (roleIndex + 1) % roles.length;
+        }
+      }
+      setTimeout(typeRole, isDeleting ? erasingSpeed : typingSpeed);
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      typeRole();
+      // set year
+      document.getElementById('year').textContent = new Date().getFullYear();
+    });
+
+    // IntersectionObserver reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) e.target.classList.add('active');
+      });
+    }, { threshold: 0.15 });
+    reveals.forEach(r => obs.observe(r));
+
+    // Optional: keyboard control for carousel (left/right)
+    document.addEventListener('keydown', (e) => {
+      const carouselEl = document.getElementById('projectsCarousel');
+      if (!carouselEl) return;
+      const bs = bootstrap.Carousel.getInstance(carouselEl);
+      if (!bs) return;
+      if (e.key === 'ArrowLeft') bs.prev();
+      if (e.key === 'ArrowRight') bs.next();
+    });
+  </script>
+</body>
+
+</html>
